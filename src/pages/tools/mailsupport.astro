@@ -1,0 +1,635 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const capabilities = [
+    'Turn Cloudflare Email Routing messages into support tickets.',
+    'Reply from the mailbox the customer originally contacted.',
+    'Manage domains, mailboxes, statuses, attachments, and conversation history.',
+    'Track delivery events from Resend, Mailgun, or SES when you want provider webhooks.',
+    'Keep the admin dashboard private with account creation disabled in production.'
+];
+
+const plans = [
+    {
+        name: 'Buy once',
+        label: 'Lifetime updates',
+        description: 'Get the MailSupport codebase and deployment guide, run it in your own Cloudflare account, and receive future product updates without a monthly app subscription.',
+        bullets: [
+            'Self-hosted on your Cloudflare account',
+            'Cloudflare-first email inbox and ticketing',
+            'Provider adapters for Resend, Mailgun, and SES',
+            'Lifetime product updates included'
+        ]
+    },
+    {
+        name: 'Done for you',
+        label: 'Setup included',
+        description: 'We deploy MailSupport with you, connect the first domain and mailbox, set the required secrets, and leave you with a working private support dashboard.',
+        bullets: [
+            'Cloudflare resources created with Wrangler',
+            'First mailbox and routing configured',
+            'Webhook secrets and auth hardening checked',
+            'Handoff notes for future domains and mailboxes'
+        ]
+    }
+];
+
+const providers = [
+    {
+        name: 'Cloudflare',
+        detail: 'Default inbox and sending path for teams already on the Cloudflare stack.'
+    },
+    {
+        name: 'Resend',
+        detail: 'Simple outbound setup with webhook events for delivered, bounced, opened, and clicked states.'
+    },
+    {
+        name: 'Mailgun',
+        detail: 'Strong email operations surface, diagnostics, tracking, and signing support.'
+    },
+    {
+        name: 'SES',
+        detail: 'Low-cost scale with SNS-style webhook handling when AWS is already in the stack.'
+    }
+];
+
+const lifecycle = [
+    'waiting on us',
+    'waiting on customer',
+    'closed',
+    'spam',
+    'failed delivery'
+];
+
+const setupSteps = [
+    'Buy access once, then deploy MailSupport into your own Cloudflare account.',
+    'Use your main support domain or a support subdomain when your main inbox stays on Gmail, Zoho, or another provider.',
+    'Create domains and mailboxes in the dashboard, then choose Cloudflare, Resend, Mailgun, or SES per mailbox.',
+    'Keep account creation disabled after the first admin is created.',
+    'Add more mailboxes and provider webhooks as your support setup grows.'
+];
+
+const faqs = [
+    {
+        question: 'What am I buying?',
+        answer: 'Access to the self-hosted MailSupport codebase, setup instructions, and lifetime product updates. You run the app in your own Cloudflare account.'
+    },
+    {
+        question: 'Is there a monthly app fee?',
+        answer: 'No. The core offer is buy once with lifetime updates. You still pay your own Cloudflare and email provider costs, if any.'
+    },
+    {
+        question: 'Can you set it up for me?',
+        answer: 'Yes. The done-for-you plan covers deployment, first mailbox setup, required secrets, webhook signing, and a handoff so you can add more domains later.'
+    },
+    {
+        question: 'Can it use a subdomain?',
+        answer: 'Yes. Use support.example.com when your main domain email should stay with Gmail, Zoho, Microsoft 365, or another provider.'
+    },
+    {
+        question: 'Does it track opens, clicks, and delivery?',
+        answer: 'The app stores the event timeline. Cloudflare can run the inbox, and Resend, Mailgun, or SES webhooks can add delivered, bounced, complained, opened, clicked, and failed events.'
+    }
+];
+---
+
+<BaseLayout
+    title="MailSupport - Self-Hosted Support Inbox by Simple Bytes"
+    description="Buy MailSupport once and run a self-hosted Cloudflare support inbox with email tickets, mailbox replies, provider events, and no monthly app subscription."
+    structuredData={{
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "MailSupport",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Cloudflare Workers",
+        "description": "A Cloudflare-native support inbox for email tickets, admin replies, mailboxes, domains, and delivery events.",
+        "url": "https://simplebytes.com/tools/mailsupport",
+        "publisher": {
+            "@type": "Organization",
+            "name": "Simple Bytes"
+        }
+    }}
+>
+    <a href="/tools" class="back-link">&larr; Tools</a>
+
+    <section class="support-inbox-hero">
+        <div class="hero-copy">
+            <p class="section-label">Support Desk</p>
+            <h1>MailSupport</h1>
+            <p class="tagline">
+                Buy once and run your own support inbox on Cloudflare. Incoming emails become tickets, admins reply from the right mailbox, and there is no monthly app subscription.
+            </p>
+            <div class="hero-actions">
+                <a href="/contact" class="btn btn--primary">Get MailSupport</a>
+                <a href="#setup" class="btn btn--secondary">See setup path</a>
+                <a href="/projects/mailsupport" class="btn btn--secondary">Read build notes</a>
+            </div>
+        </div>
+
+        <div class="dashboard-preview" aria-label="MailSupport dashboard preview">
+            <div class="preview-toolbar">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="preview-shell">
+                <aside class="preview-sidebar">
+                    <strong>MailSupport</strong>
+                    <span class="active">Open</span>
+                    <span>All</span>
+                    <span>Sent</span>
+                    <span>Closed</span>
+                </aside>
+                <div class="preview-list">
+                    <div class="ticket active-ticket">
+                        <small>support@hypertxt.ai</small>
+                        <b>Billing question</b>
+                        <em>waiting on us</em>
+                    </div>
+                    <div class="ticket">
+                        <small>hello@example.com</small>
+                        <b>Can we use a subdomain?</b>
+                        <em>waiting on customer</em>
+                    </div>
+                    <div class="event-row">
+                        <span>received</span>
+                        <span>sent</span>
+                        <span>delivered</span>
+                        <span>opened</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Security and deployment notes">
+        <div>
+            <span>Own the inbox</span>
+            <strong>Runs in your Cloudflare account with your domains, mailboxes, and storage.</strong>
+        </div>
+        <div>
+            <span>Private by default</span>
+            <strong>Invite-only admin access, signed webhooks, and dashboard pages kept out of search.</strong>
+        </div>
+        <div>
+            <span>Security review</span>
+            <strong>Audited by Fable, naturally</strong>
+        </div>
+    </section>
+
+    <section class="content-section offer-section">
+        <div class="section-heading">
+            <p class="section-label">Plans</p>
+            <h2>Two ways to get it.</h2>
+            <p>
+                Choose the code-and-guide route if you are comfortable with Cloudflare, or the done-for-you route if you want the first production inbox set up with you.
+            </p>
+        </div>
+        <div class="plan-grid">
+            {plans.map((plan) => (
+                <article class="plan-card">
+                    <div class="plan-heading">
+                        <h3>{plan.name}</h3>
+                        <span>{plan.label}</span>
+                    </div>
+                    <p>{plan.description}</p>
+                    <ul>
+                        {plan.bullets.map((bullet) => (
+                            <li>{bullet}</li>
+                        ))}
+                    </ul>
+                    <a href="/contact" class="btn btn--secondary">Ask about {plan.name}</a>
+                </article>
+            ))}
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="section-heading">
+            <p class="section-label">What it does</p>
+            <h2>Email support without handing the inbox to another SaaS.</h2>
+        </div>
+        <div class="capability-grid">
+            {capabilities.map((capability) => (
+                <div class="capability-card">
+                    <span class="feature-marker"></span>
+                    <p>{capability}</p>
+                </div>
+            ))}
+        </div>
+    </section>
+
+    <section class="content-section two-column">
+        <div class="section-heading">
+            <p class="section-label">Lifecycle</p>
+            <h2>Built around the actual work of answering tickets.</h2>
+            <p>
+                Conversation history, attachments, internal comments, outbound replies, and delivery events sit in the same thread. Statuses make it clear who needs to act next.
+            </p>
+        </div>
+        <div class="status-panel">
+            {lifecycle.map((status) => (
+                <span>{status}</span>
+            ))}
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="section-heading">
+            <p class="section-label">Providers</p>
+            <h2>Cloudflare first, with provider escape hatches.</h2>
+            <p>
+                Cloudflare stays the default deployment and inbound path. When delivery diagnostics matter, provider webhooks add delivered, bounced, complained, opened, clicked, and failed events.
+            </p>
+        </div>
+        <div class="provider-grid">
+            {providers.map((provider) => (
+                <article>
+                    <h3>{provider.name}</h3>
+                    <p>{provider.detail}</p>
+                </article>
+            ))}
+        </div>
+    </section>
+
+    <section class="content-section setup-section" id="setup">
+        <div class="section-heading">
+            <p class="section-label">Setup</p>
+            <h2>How your MailSupport install works.</h2>
+            <p>
+                MailSupport is not another shared help desk account. It is a private install in your Cloudflare account, with your domains, your mailboxes, and your provider keys.
+            </p>
+        </div>
+        <ol class="setup-list">
+            {setupSteps.map((step) => (
+                <li>{step}</li>
+            ))}
+        </ol>
+    </section>
+
+    <section class="content-section faq-section">
+        <div class="section-heading">
+            <p class="section-label">FAQ</p>
+            <h2>Before you buy.</h2>
+        </div>
+        <div class="faq-list">
+            {faqs.map((faq) => (
+                <article>
+                    <h3>{faq.question}</h3>
+                    <p>{faq.answer}</p>
+                </article>
+            ))}
+        </div>
+    </section>
+</BaseLayout>
+
+<style>
+    .back-link {
+        display: inline-flex;
+        color: var(--text-secondary);
+        text-decoration: none;
+        margin-bottom: 2rem;
+        font-size: 0.875rem;
+    }
+
+    .back-link:hover {
+        color: var(--text-primary);
+    }
+
+    .support-inbox-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
+        gap: 2rem;
+        align-items: center;
+        margin-bottom: 2.5rem;
+    }
+
+    .hero-copy {
+        min-width: 0;
+    }
+
+    h1 {
+        font-size: clamp(2.5rem, 7vw, 4rem);
+        font-weight: 700;
+        line-height: 1.02;
+        margin-bottom: 1rem;
+    }
+
+    .tagline {
+        color: var(--text-secondary);
+        font-size: 1.125rem;
+        line-height: 1.7;
+    }
+
+    .hero-actions {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        margin-top: 1.5rem;
+    }
+
+    .dashboard-preview {
+        overflow: hidden;
+        min-height: 360px;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-md);
+    }
+
+    .preview-toolbar {
+        display: flex;
+        gap: 0.4rem;
+        padding: 0.875rem 1rem;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .preview-toolbar span {
+        width: 0.65rem;
+        height: 0.65rem;
+        border-radius: 999px;
+        background: var(--border-hover);
+    }
+
+    .preview-shell {
+        display: grid;
+        grid-template-columns: 132px minmax(0, 1fr);
+        min-height: 312px;
+    }
+
+    .preview-sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        padding: 1rem;
+        border-right: 1px solid var(--border-color);
+        color: var(--text-secondary);
+        font-size: 0.8125rem;
+    }
+
+    .preview-sidebar strong {
+        margin-bottom: 0.8rem;
+        color: var(--text-primary);
+        font-size: 0.95rem;
+    }
+
+    .preview-sidebar span {
+        padding: 0.45rem 0.55rem;
+        border-radius: var(--radius-sm);
+    }
+
+    .preview-sidebar .active {
+        background: var(--accent-subtle);
+        color: var(--text-primary);
+    }
+
+    .preview-list {
+        display: grid;
+        gap: 0.75rem;
+        align-content: start;
+        padding: 1rem;
+    }
+
+    .ticket {
+        display: grid;
+        gap: 0.2rem;
+        padding: 1rem;
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+    }
+
+    .active-ticket {
+        border-color: var(--border-hover);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .ticket small {
+        color: var(--text-tertiary);
+        font-size: 0.75rem;
+    }
+
+    .ticket b {
+        font-size: 0.95rem;
+    }
+
+    .ticket em {
+        width: fit-content;
+        margin-top: 0.3rem;
+        padding: 0.2rem 0.45rem;
+        border-radius: var(--radius-sm);
+        background: var(--accent-subtle);
+        color: var(--text-secondary);
+        font-style: normal;
+        font-size: 0.72rem;
+    }
+
+    .event-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        padding-top: 0.25rem;
+    }
+
+    .event-row span,
+    .status-panel span {
+        padding: 0.35rem 0.55rem;
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-sm);
+        color: var(--text-secondary);
+        font-size: 0.75rem;
+    }
+
+    .trust-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin-bottom: 3rem;
+    }
+
+    .trust-strip div,
+    .capability-card,
+    .provider-grid article,
+    .faq-list article,
+    .setup-list {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-lg);
+    }
+
+    .trust-strip div {
+        padding: 1rem;
+    }
+
+    .trust-strip span {
+        display: block;
+        margin-bottom: 0.35rem;
+        color: var(--text-tertiary);
+        font-size: 0.75rem;
+    }
+
+    .trust-strip strong {
+        display: block;
+        color: var(--text-primary);
+        font-size: 0.9rem;
+        line-height: 1.45;
+    }
+
+    .content-section {
+        margin-top: 3.5rem;
+    }
+
+    .section-heading {
+        max-width: 720px;
+        margin-bottom: 1.25rem;
+    }
+
+    .section-heading h2 {
+        font-size: clamp(1.6rem, 4vw, 2.25rem);
+        font-weight: 650;
+        line-height: 1.15;
+        margin-bottom: 0.75rem;
+    }
+
+    .section-heading p:not(.section-label) {
+        color: var(--text-secondary);
+        line-height: 1.65;
+    }
+
+    .capability-grid,
+    .plan-grid,
+    .provider-grid,
+    .faq-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .plan-card {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1.5rem;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .plan-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    .plan-heading h3 {
+        font-size: 1.25rem;
+    }
+
+    .plan-heading span {
+        padding: 0.25rem 0.5rem;
+        border-radius: var(--radius-sm);
+        background: var(--accent-subtle);
+        color: var(--text-secondary);
+        font-size: 0.75rem;
+        white-space: nowrap;
+    }
+
+    .plan-card p,
+    .plan-card li {
+        color: var(--text-secondary);
+        line-height: 1.6;
+    }
+
+    .plan-card ul {
+        display: grid;
+        gap: 0.55rem;
+        padding-left: 1.1rem;
+        margin-bottom: auto;
+    }
+
+    .capability-card {
+        padding: 1.25rem;
+        color: var(--text-secondary);
+        line-height: 1.6;
+    }
+
+    .two-column {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(260px, 0.8fr);
+        gap: 2rem;
+        align-items: start;
+    }
+
+    .status-panel {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        padding-top: 0.5rem;
+    }
+
+    .provider-grid article,
+    .faq-list article {
+        padding: 1.25rem;
+    }
+
+    .provider-grid h3,
+    .faq-list h3 {
+        margin-bottom: 0.45rem;
+        font-size: 1rem;
+    }
+
+    .provider-grid p,
+    .faq-list p {
+        color: var(--text-secondary);
+        line-height: 1.6;
+        font-size: 0.9375rem;
+    }
+
+    .setup-list {
+        display: grid;
+        gap: 0;
+        list-style-position: inside;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .setup-list li {
+        padding: 1rem 1.25rem;
+        color: var(--text-secondary);
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .setup-list li:last-child {
+        border-bottom: 0;
+    }
+
+    @media (max-width: 820px) {
+        .support-inbox-hero,
+        .trust-strip,
+        .two-column {
+            grid-template-columns: 1fr;
+        }
+
+        .dashboard-preview {
+            min-height: 0;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .capability-grid,
+        .plan-grid,
+        .provider-grid,
+        .faq-list {
+            grid-template-columns: 1fr;
+        }
+
+        .preview-shell {
+            grid-template-columns: 1fr;
+        }
+
+        .preview-sidebar {
+            display: none;
+        }
+    }
+</style>

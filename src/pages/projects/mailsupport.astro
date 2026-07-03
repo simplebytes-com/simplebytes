@@ -1,0 +1,250 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const stack = [
+    'Cloudflare Workers for the app and API',
+    'D1 for tickets, users, mailboxes, domains, and events',
+    'R2 for attachments',
+    'Queues for outbound mail work',
+    'Email Routing for inbound support mail',
+    'Email Sending by default, with Resend, Mailgun, and SES adapters'
+];
+
+const buildNotes = [
+    'Incoming emails are parsed into tickets and message history.',
+    'Replies are sent from the mailbox the customer contacted.',
+    'Inbound threading uses Message-ID, In-Reply-To, References, subject fallbacks, and hidden ticket references.',
+    'The admin dashboard supports open, sent, closed, spam, waiting, and failed-delivery workflows.',
+    'Provider webhooks add a conversation-level event timeline for delivery, opens, clicks, bounces, complaints, and failures.'
+];
+
+const hardening = [
+    'Better Auth protects the admin app.',
+    'Production account creation can be disabled by environment variable.',
+    'Webhook endpoints require provider secrets.',
+    'Dashboard pages are kept out of search results.',
+    'HTML email rendering and footers are sanitized for dashboard display.'
+];
+---
+
+<BaseLayout
+    title="MailSupport Project - Simple Bytes"
+    description="How Simple Bytes built MailSupport, a self-hosted Cloudflare support inbox for email tickets, mailbox replies, delivery events, and private admin workflows."
+>
+    <a href="/projects" class="back-link">&larr; Projects</a>
+
+    <section class="hero">
+        <p class="section-label">Project</p>
+        <h1>MailSupport</h1>
+        <p class="tagline">
+            MailSupport is our Cloudflare-native support inbox: a private, self-hosted way to collect support emails, create tickets, reply from the right mailbox, and keep delivery history in the same thread.
+        </p>
+        <div class="hero-links">
+            <a href="/tools/mailsupport" class="btn btn--primary">Get MailSupport</a>
+            <a href="https://support.simplebytes.com" target="_blank" rel="noopener" class="btn btn--secondary">Live install</a>
+        </div>
+    </section>
+
+    <section class="summary-panel">
+        <div>
+            <span>Model</span>
+            <strong>Self-hosted, buy once, lifetime updates</strong>
+        </div>
+        <div>
+            <span>Best for</span>
+            <strong>Small teams that want email support without another monthly help desk subscription</strong>
+        </div>
+        <div>
+            <span>Security note</span>
+            <strong>Audited by Fable, naturally</strong>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <h2 class="section-title">Why We Built It</h2>
+        <div class="text-block">
+            <p>
+                A lot of support inboxes are heavier than the job requires. We wanted the core flow: every support email lands in one dashboard, the admin can reply from the address that received it, and the ticket keeps a clear timeline of messages and delivery events.
+            </p>
+            <p>
+                The Cloudflare stack makes that interesting because the same account can host the app, receive routed email, store tickets, queue outbound work, and keep attachments. For teams already using Cloudflare, the inbox becomes infrastructure they own instead of another seat-based SaaS account.
+            </p>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <h2 class="section-title">Stack</h2>
+        <div class="grid-list">
+            {stack.map((item) => (
+                <div>
+                    <span class="feature-marker"></span>
+                    <p>{item}</p>
+                </div>
+            ))}
+        </div>
+    </section>
+
+    <section class="content-section">
+        <h2 class="section-title">What We Built</h2>
+        <div class="grid-list">
+            {buildNotes.map((item) => (
+                <div>
+                    <span class="feature-marker"></span>
+                    <p>{item}</p>
+                </div>
+            ))}
+        </div>
+    </section>
+
+    <section class="content-section">
+        <h2 class="section-title">Hardening</h2>
+        <div class="grid-list">
+            {hardening.map((item) => (
+                <div>
+                    <span class="feature-marker"></span>
+                    <p>{item}</p>
+                </div>
+            ))}
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div>
+            <h2>Want this support inbox in your Cloudflare account?</h2>
+            <p>
+                The buyer page has the two options: buy once with lifetime updates, or done-for-you setup for the first production inbox.
+            </p>
+        </div>
+        <a href="/tools/mailsupport" class="btn btn--primary">See MailSupport options</a>
+    </section>
+</BaseLayout>
+
+<style>
+    .back-link {
+        display: inline-flex;
+        color: var(--text-secondary);
+        text-decoration: none;
+        margin-bottom: 2rem;
+        font-size: 0.875rem;
+    }
+
+    .back-link:hover {
+        color: var(--text-primary);
+    }
+
+    .hero {
+        max-width: 760px;
+        margin-bottom: 2.5rem;
+    }
+
+    h1 {
+        font-size: clamp(2.5rem, 6vw, 3.5rem);
+        font-weight: 650;
+        line-height: 1.08;
+        margin-bottom: 1rem;
+    }
+
+    .tagline {
+        color: var(--text-secondary);
+        font-size: 1.125rem;
+        line-height: 1.7;
+    }
+
+    .hero-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+    }
+
+    .summary-panel {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin-bottom: 3.5rem;
+    }
+
+    .summary-panel div,
+    .grid-list div,
+    .cta-section {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-lg);
+    }
+
+    .summary-panel div,
+    .grid-list div {
+        padding: 1.25rem;
+    }
+
+    .summary-panel span {
+        display: block;
+        margin-bottom: 0.35rem;
+        color: var(--text-tertiary);
+        font-size: 0.75rem;
+    }
+
+    .summary-panel strong {
+        display: block;
+        line-height: 1.45;
+    }
+
+    .content-section {
+        margin-bottom: 3.5rem;
+    }
+
+    .text-block {
+        max-width: 720px;
+    }
+
+    .text-block p {
+        color: var(--text-secondary);
+        line-height: 1.75;
+        margin-bottom: 1rem;
+    }
+
+    .grid-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .grid-list p {
+        color: var(--text-secondary);
+        line-height: 1.6;
+    }
+
+    .cta-section {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+
+    .cta-section h2 {
+        font-size: 1.35rem;
+        margin-bottom: 0.45rem;
+    }
+
+    .cta-section p {
+        color: var(--text-secondary);
+        line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+        .summary-panel,
+        .grid-list,
+        .cta-section {
+            grid-template-columns: 1fr;
+        }
+
+        .summary-panel {
+            display: grid;
+        }
+
+        .cta-section {
+            display: grid;
+        }
+    }
+</style>
