@@ -2,34 +2,42 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const capabilities = [
-    'Turn Cloudflare Email Routing messages into support tickets.',
-    'Reply from the mailbox the customer originally contacted.',
-    'Manage domains, mailboxes, statuses, attachments, and conversation history.',
-    'Track delivery events from Resend, Mailgun, or SES when you want provider webhooks.',
-    'Keep the admin dashboard private with account creation disabled in production.'
+    'Every support email lands as a ticket — no more digging through a shared Gmail.',
+    'Replies go out from the exact address the customer wrote to, automatically.',
+    'Domains, mailboxes, statuses, attachments, and full history live in one thread.',
+    'Delivered, opened, bounced, and clicked events show up right on the ticket.',
+    'Admin access stays invite-only, with new signups switched off in production.'
 ];
 
 const plans = [
     {
         name: 'Buy once',
-        label: 'Lifetime updates',
-        description: 'Get the MailSupport codebase and deployment guide, run it in your own Cloudflare account, and receive future product updates without a monthly app subscription.',
+        label: 'No subscription',
+        slug: 'buy-once',
+        price: '$199',
+        priceNote: 'one time — lifetime updates',
+        cta: 'Buy MailSupport',
+        description: 'The full codebase and a deployment guide. Stand it up in your own Cloudflare account, and every future update is yours — with no monthly bill attached.',
         bullets: [
-            'Self-hosted on your Cloudflare account',
-            'Cloudflare-first email inbox and ticketing',
-            'Provider adapters for Resend, Mailgun, and SES',
-            'Lifetime product updates included'
+            'Runs entirely on your own Cloudflare account',
+            'Cloudflare-native inbox and ticketing',
+            'Adapters for Resend, Mailgun, and SES',
+            'Lifetime updates, zero subscription'
         ]
     },
     {
         name: 'Done for you',
-        label: 'Setup included',
-        description: 'We deploy MailSupport with you, connect the first domain and mailbox, set the required secrets, and leave you with a working private support dashboard.',
+        label: 'We set it up',
+        slug: 'done-for-you',
+        price: '$499',
+        priceNote: 'one time — setup included',
+        cta: 'Book done-for-you setup',
+        description: 'We stand it up with you — first domain and mailbox connected, secrets set, hardening checked — and hand back a support desk that is already answering mail.',
         bullets: [
-            'Cloudflare resources created with Wrangler',
-            'First mailbox and routing configured',
-            'Webhook secrets and auth hardening checked',
-            'Handoff notes for future domains and mailboxes'
+            'Everything in Buy once, deployed for you',
+            'Cloudflare resources provisioned with Wrangler',
+            'First mailbox and email routing configured',
+            'Webhook secrets and auth hardening verified'
         ]
     }
 ];
@@ -37,19 +45,19 @@ const plans = [
 const providers = [
     {
         name: 'Cloudflare',
-        detail: 'Default inbox and sending path for teams already on the Cloudflare stack.'
+        detail: 'The default inbox and sending path. If you are already on Cloudflare, there is nothing new to sign up for.'
     },
     {
         name: 'Resend',
-        detail: 'Simple outbound setup with webhook events for delivered, bounced, opened, and clicked states.'
+        detail: 'A clean outbound setup with webhooks for delivered, bounced, opened, and clicked.'
     },
     {
         name: 'Mailgun',
-        detail: 'Strong email operations surface, diagnostics, tracking, and signing support.'
+        detail: 'Deeper email operations — diagnostics, tracking, and signed webhooks — when you need them.'
     },
     {
         name: 'SES',
-        detail: 'Low-cost scale with SNS-style webhook handling when AWS is already in the stack.'
+        detail: 'Low-cost scale with SNS-style webhooks when AWS is already part of your stack.'
     }
 ];
 
@@ -63,32 +71,36 @@ const lifecycle = [
 
 const setupSteps = [
     'Buy access once, then deploy MailSupport into your own Cloudflare account.',
-    'Use your main support domain or a support subdomain when your main inbox stays on Gmail, Zoho, or another provider.',
-    'Create domains and mailboxes in the dashboard, then choose Cloudflare, Resend, Mailgun, or SES per mailbox.',
-    'Keep account creation disabled after the first admin is created.',
-    'Add more mailboxes and provider webhooks as your support setup grows.'
+    'Point it at your support domain — or a support subdomain, if your main inbox stays on Gmail, Zoho, or Microsoft 365.',
+    'Add domains and mailboxes in the dashboard, then pick Cloudflare, Resend, Mailgun, or SES per mailbox.',
+    'Create your admin account, then switch signups off so the dashboard stays yours.',
+    'Add more mailboxes and provider webhooks whenever support grows.'
 ];
 
 const faqs = [
     {
-        question: 'What am I buying?',
-        answer: 'Access to the self-hosted MailSupport codebase, setup instructions, and lifetime product updates. You run the app in your own Cloudflare account.'
+        question: 'What exactly am I buying?',
+        answer: 'The self-hosted MailSupport codebase, setup instructions, and lifetime updates. It runs in your own Cloudflare account — you own the install outright.'
     },
     {
         question: 'Is there a monthly app fee?',
-        answer: 'No. The core offer is buy once with lifetime updates. You still pay your own Cloudflare and email provider costs, if any.'
+        answer: 'No. You pay once and updates are included for life. Your only ongoing costs are your own Cloudflare and email provider usage, which for a small team is often close to nothing.'
+    },
+    {
+        question: 'Do you host it for me?',
+        answer: 'No, and that is the point. MailSupport runs in your own Cloudflare account, on your domains. Even with done-for-you setup we deploy it into your account, not ours — so nobody else can read your customer mail or switch off your inbox.'
     },
     {
         question: 'Can you set it up for me?',
-        answer: 'Yes. The done-for-you plan covers deployment, first mailbox setup, required secrets, webhook signing, and a handoff so you can add more domains later.'
+        answer: 'Yes. The done-for-you plan covers deployment, your first mailbox, the required secrets, webhook signing, and a handoff so you can add more domains yourself later.'
     },
     {
-        question: 'Can it use a subdomain?',
-        answer: 'Yes. Use support.example.com when your main domain email should stay with Gmail, Zoho, Microsoft 365, or another provider.'
+        question: 'Can it run on a subdomain?',
+        answer: 'Yes. Use support.yourdomain.com when your main domain email should stay with Gmail, Zoho, or Microsoft 365.'
     },
     {
         question: 'Does it track opens, clicks, and delivery?',
-        answer: 'The app stores the event timeline. Cloudflare can run the inbox, and Resend, Mailgun, or SES webhooks can add delivered, bounced, complained, opened, clicked, and failed events.'
+        answer: 'Yes. Cloudflare runs the inbox, and Resend, Mailgun, or SES webhooks add delivered, bounced, complained, opened, clicked, and failed events straight to the ticket timeline.'
     }
 ];
 ---
@@ -114,13 +126,13 @@ const faqs = [
 
     <section class="support-inbox-hero">
         <div class="hero-copy">
-            <p class="section-label">Support Desk</p>
-            <h1>MailSupport</h1>
+            <p class="section-label">Self-hosted support desk</p>
+            <h1>Stop renting your support inbox.</h1>
             <p class="tagline">
-                Buy once and run your own support inbox on Cloudflare. Incoming emails become tickets, admins reply from the right mailbox, and there is no monthly app subscription.
+                MailSupport is a self-hosted help desk that lives in your own Cloudflare account. Support emails turn into tickets your team can actually track, replies go out from the address customers wrote to, and you pay for it once — not per seat, every month, forever.
             </p>
             <div class="hero-actions">
-                <a href="/contact" class="btn btn--primary">Get MailSupport</a>
+                <a href="#get" class="btn btn--primary">Get MailSupport</a>
                 <a href="#setup" class="btn btn--secondary">See setup path</a>
                 <a href="/projects/mailsupport" class="btn btn--secondary">Read build notes</a>
             </div>
@@ -164,25 +176,25 @@ const faqs = [
 
     <section class="trust-strip" aria-label="Security and deployment notes">
         <div>
-            <span>Own the inbox</span>
-            <strong>Runs in your Cloudflare account with your domains, mailboxes, and storage.</strong>
+            <span>You own it</span>
+            <strong>Runs in your Cloudflare account, on your domains — your customer data never touches our servers.</strong>
         </div>
         <div>
             <span>Private by default</span>
-            <strong>Invite-only admin access, signed webhooks, and dashboard pages kept out of search.</strong>
+            <strong>Invite-only admin access, signed webhooks, and a dashboard that never shows up in search.</strong>
         </div>
         <div>
-            <span>Security review</span>
-            <strong>Audited by Fable, naturally</strong>
+            <span>Hardened, not hyped</span>
+            <strong>Better Auth, signed webhook endpoints, and sanitized email HTML — checked before every release.</strong>
         </div>
     </section>
 
     <section class="content-section offer-section">
         <div class="section-heading">
             <p class="section-label">Plans</p>
-            <h2>Two ways to get it.</h2>
+            <h2>Two ways to get it running.</h2>
             <p>
-                Choose the code-and-guide route if you are comfortable with Cloudflare, or the done-for-you route if you want the first production inbox set up with you.
+                Take the code-and-guide route if you are comfortable with Cloudflare, or let us stand up your first production inbox with you. Either way, it is a one-time payment.
             </p>
         </div>
         <div class="plan-grid">
@@ -192,22 +204,72 @@ const faqs = [
                         <h3>{plan.name}</h3>
                         <span>{plan.label}</span>
                     </div>
+                    <p class="plan-price"><strong>{plan.price}</strong> {plan.priceNote}</p>
                     <p>{plan.description}</p>
                     <ul>
                         {plan.bullets.map((bullet) => (
                             <li>{bullet}</li>
                         ))}
                     </ul>
-                    <a href="/contact" class="btn btn--secondary">Ask about {plan.name}</a>
+                    <a href="#get" class="btn btn--secondary plan-cta" data-plan={plan.slug}>{plan.cta}</a>
                 </article>
             ))}
+        </div>
+        <p class="price-anchor">
+            A support desk for a 3-person team runs about <strong>$66 a month on Help Scout — $792 a year, every year.</strong> MailSupport is <strong>$199, once.</strong> After that you pay only your own Cloudflare usage, which for a small team is usually close to nothing.
+        </p>
+    </section>
+
+    <section class="content-section capture-section" id="get">
+        <div class="section-heading">
+            <p class="section-label">Get started</p>
+            <h2>Grab your copy of MailSupport.</h2>
+            <p>
+                Pick a plan, drop your email, and we will send payment details and next steps straight to your inbox — usually within a few hours. No account to create, nothing to install first.
+            </p>
+        </div>
+
+        <form id="mailsupport-capture" class="capture-form">
+            <div class="plan-toggle" role="group" aria-label="Choose a plan">
+                <button type="button" class="plan-option is-active" data-plan="buy-once">Buy once — $199</button>
+                <button type="button" class="plan-option" data-plan="done-for-you">Done for you — $499</button>
+            </div>
+
+            <div class="capture-row">
+                <input type="email" id="capture-email" name="email" placeholder="you@company.com" required autocomplete="email" />
+                <button type="submit" class="btn btn--primary">Get MailSupport</button>
+            </div>
+
+            <!-- Honeypot field - hidden from users -->
+            <div class="hp-field" aria-hidden="true">
+                <label for="company_url">Company URL</label>
+                <input type="text" id="company_url" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <!-- Cloudflare Turnstile -->
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAACJRfknj9jWePSij" data-theme="auto"></div>
+
+            <p class="capture-note">One-time payment. No subscription, ever. We only use your email to get you set up.</p>
+        </form>
+
+        <div id="capture-success" class="capture-message" hidden>
+            <span class="message-icon">✓</span>
+            <div>
+                <strong>You're in.</strong>
+                <p>Check your inbox — payment details and next steps are on the way. Nothing else to do right now.</p>
+            </div>
+        </div>
+
+        <div id="capture-error" class="capture-message capture-message--error" hidden>
+            <span class="message-icon">!</span>
+            <p id="capture-error-text">Something went wrong. Please try again, or email hello@simplebytes.com.</p>
         </div>
     </section>
 
     <section class="content-section">
         <div class="section-heading">
             <p class="section-label">What it does</p>
-            <h2>Email support without handing the inbox to another SaaS.</h2>
+            <h2>A real help desk, without handing your inbox to another SaaS.</h2>
         </div>
         <div class="capability-grid">
             {capabilities.map((capability) => (
@@ -255,9 +317,9 @@ const faqs = [
     <section class="content-section setup-section" id="setup">
         <div class="section-heading">
             <p class="section-label">Setup</p>
-            <h2>How your MailSupport install works.</h2>
+            <h2>Set it up once, and it is yours.</h2>
             <p>
-                MailSupport is not another shared help desk account. It is a private install in your Cloudflare account, with your domains, your mailboxes, and your provider keys.
+                MailSupport is not another shared help desk account. It is a private install in your Cloudflare account, with your domains, your mailboxes, and your provider keys — nobody else has a login.
             </p>
         </div>
         <ol class="setup-list">
@@ -282,6 +344,100 @@ const faqs = [
         </div>
     </section>
 </BaseLayout>
+
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<script is:inline>
+    const CAPTURE_WORKER_URL = 'https://simplebytes-contact.simplebytes-com.workers.dev';
+    const PLAN_LABELS = {
+        'buy-once': 'Buy once ($199, lifetime updates)',
+        'done-for-you': 'Done for you ($499, setup included)'
+    };
+
+    const captureForm = document.getElementById('mailsupport-capture');
+    const captureSuccess = document.getElementById('capture-success');
+    const captureError = document.getElementById('capture-error');
+    const captureErrorText = document.getElementById('capture-error-text');
+    const captureEmail = document.getElementById('capture-email');
+    const planOptions = document.querySelectorAll('.plan-option');
+    const planCtas = document.querySelectorAll('.plan-cta');
+
+    let selectedPlan = 'buy-once';
+
+    function setPlan(plan) {
+        if (!PLAN_LABELS[plan]) return;
+        selectedPlan = plan;
+        planOptions.forEach((opt) => {
+            opt.classList.toggle('is-active', opt.dataset.plan === plan);
+        });
+    }
+
+    planOptions.forEach((opt) => {
+        opt.addEventListener('click', () => setPlan(opt.dataset.plan));
+    });
+
+    planCtas.forEach((cta) => {
+        cta.addEventListener('click', () => {
+            setPlan(cta.dataset.plan);
+            window.setTimeout(() => captureEmail.focus({ preventScroll: true }), 400);
+        });
+    });
+
+    function showCaptureError(message) {
+        captureErrorText.textContent = message;
+        captureError.hidden = false;
+        const submitBtn = captureForm.querySelector('button[type="submit"]');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Get MailSupport';
+        if (window.turnstile) turnstile.reset();
+    }
+
+    captureForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        captureError.hidden = true;
+
+        const email = captureEmail.value.trim();
+        const website = document.getElementById('company_url').value;
+        const token = captureForm.querySelector('[name="cf-turnstile-response"]');
+        const turnstileToken = token ? token.value : '';
+
+        if (!turnstileToken) {
+            showCaptureError('Please complete the quick security check, then try again.');
+            return;
+        }
+
+        const submitBtn = captureForm.querySelector('button[type="submit"]');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+
+        try {
+            const response = await fetch(CAPTURE_WORKER_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: email.split('@')[0] || 'MailSupport lead',
+                    email: email,
+                    project: 'mailsupport',
+                    topic: 'purchase',
+                    message: 'MailSupport purchase — ' + PLAN_LABELS[selectedPlan] + '. Please send payment details and next steps.',
+                    website: website,
+                    turnstileToken: turnstileToken
+                })
+            });
+
+            const result = await response.json().catch(() => ({}));
+
+            if (response.ok && result.success) {
+                captureForm.hidden = true;
+                captureSuccess.hidden = false;
+            } else {
+                showCaptureError(result.message || 'Something went wrong. Please try again, or email hello@simplebytes.com.');
+            }
+        } catch (error) {
+            showCaptureError('Network error. Please try again, or email hello@simplebytes.com.');
+        }
+    });
+</script>
 
 <style>
     .back-link {
@@ -533,6 +689,157 @@ const faqs = [
         color: var(--text-secondary);
         font-size: 0.75rem;
         white-space: nowrap;
+    }
+
+    .plan-price {
+        margin-top: -0.25rem;
+        color: var(--text-tertiary);
+        font-size: 0.85rem;
+    }
+
+    .plan-price strong {
+        display: block;
+        margin-bottom: 0.1rem;
+        color: var(--text-primary);
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 1.1;
+    }
+
+    .price-anchor {
+        max-width: 640px;
+        margin-top: 1.5rem;
+        color: var(--text-secondary);
+        font-size: 0.9375rem;
+        line-height: 1.65;
+    }
+
+    .price-anchor strong {
+        color: var(--text-primary);
+        font-weight: 600;
+    }
+
+    .capture-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        max-width: 560px;
+    }
+
+    .plan-toggle {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .plan-option {
+        padding: 0.5rem 0.9rem;
+        font-size: 0.875rem;
+        font-family: inherit;
+        color: var(--text-secondary);
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        cursor: pointer;
+        transition: border-color 0.2s, background 0.2s, color 0.2s;
+    }
+
+    .plan-option:hover {
+        border-color: var(--border-hover);
+    }
+
+    .plan-option.is-active {
+        color: var(--text-primary);
+        background: var(--accent-subtle);
+        border-color: var(--border-hover);
+    }
+
+    .capture-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+    }
+
+    .capture-row input {
+        flex: 1 1 220px;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        font-family: inherit;
+        color: var(--text-primary);
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        transition: border-color 0.2s;
+    }
+
+    .capture-row input:focus {
+        outline: none;
+        border-color: var(--accent);
+    }
+
+    .capture-row .btn {
+        white-space: nowrap;
+    }
+
+    .capture-note {
+        color: var(--text-tertiary);
+        font-size: 0.8rem;
+        line-height: 1.5;
+    }
+
+    /* Honeypot - hidden from users */
+    .hp-field {
+        position: absolute;
+        left: -9999px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+    }
+
+    .capture-message {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.85rem;
+        max-width: 560px;
+        padding: 1.25rem 1.5rem;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-lg);
+    }
+
+    .capture-message strong {
+        display: block;
+        margin-bottom: 0.25rem;
+        color: var(--text-primary);
+    }
+
+    .capture-message p {
+        color: var(--text-secondary);
+        line-height: 1.6;
+    }
+
+    .capture-message .message-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: 50%;
+        font-size: 0.9rem;
+        font-weight: 600;
+        background: var(--accent-subtle);
+        color: var(--text-primary);
+    }
+
+    .capture-message--error .message-icon {
+        background: rgba(239, 68, 68, 0.12);
+        color: #dc2626;
+    }
+
+    :global([data-theme="dark"]) .capture-message--error .message-icon {
+        background: rgba(239, 68, 68, 0.16);
+        color: #f87171;
     }
 
     .plan-card p,

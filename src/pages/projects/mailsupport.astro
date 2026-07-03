@@ -11,19 +11,19 @@ const stack = [
 ];
 
 const buildNotes = [
-    'Incoming emails are parsed into tickets and message history.',
-    'Replies are sent from the mailbox the customer contacted.',
-    'Inbound threading uses Message-ID, In-Reply-To, References, subject fallbacks, and hidden ticket references.',
-    'The admin dashboard supports open, sent, closed, spam, waiting, and failed-delivery workflows.',
-    'Provider webhooks add a conversation-level event timeline for delivery, opens, clicks, bounces, complaints, and failures.'
+    'Incoming emails are parsed into tickets with full message history.',
+    'Replies always go out from the mailbox the customer originally contacted.',
+    'Threading holds up using Message-ID, In-Reply-To, References, subject fallbacks, and hidden ticket references.',
+    'The dashboard handles the real workflow: open, waiting, sent, closed, spam, and failed delivery.',
+    'Provider webhooks build a per-conversation timeline of delivery, opens, clicks, bounces, complaints, and failures.'
 ];
 
 const hardening = [
-    'Better Auth protects the admin app.',
-    'Production account creation can be disabled by environment variable.',
-    'Webhook endpoints require provider secrets.',
+    'Better Auth guards the admin app, invite-only.',
+    'Account creation can be switched off in production once the first admin exists.',
+    'Every webhook endpoint requires a provider secret before it will accept an event.',
     'Dashboard pages are kept out of search results.',
-    'HTML email rendering and footers are sanitized for dashboard display.'
+    'Incoming HTML email and footers are sanitized before anything renders in the dashboard.'
 ];
 ---
 
@@ -37,7 +37,7 @@ const hardening = [
         <p class="section-label">Project</p>
         <h1>MailSupport</h1>
         <p class="tagline">
-            MailSupport is our Cloudflare-native support inbox: a private, self-hosted way to collect support emails, create tickets, reply from the right mailbox, and keep delivery history in the same thread.
+            MailSupport is our Cloudflare-native support desk — a private, self-hosted way to turn support email into tickets, reply from the mailbox the customer wrote to, and keep the whole delivery history in one thread. Here is how we built it, and why.
         </p>
         <div class="hero-links">
             <a href="/tools/mailsupport" class="btn btn--primary">Get MailSupport</a>
@@ -52,11 +52,11 @@ const hardening = [
         </div>
         <div>
             <span>Best for</span>
-            <strong>Small teams that want email support without another monthly help desk subscription</strong>
+            <strong>Small teams who want a real support inbox without renting one per seat</strong>
         </div>
         <div>
             <span>Security note</span>
-            <strong>Audited by Fable, naturally</strong>
+            <strong>Hardened auth, signed webhooks, and sanitized email HTML</strong>
         </div>
     </section>
 
@@ -64,10 +64,10 @@ const hardening = [
         <h2 class="section-title">Why We Built It</h2>
         <div class="text-block">
             <p>
-                A lot of support inboxes are heavier than the job requires. We wanted the core flow: every support email lands in one dashboard, the admin can reply from the address that received it, and the ticket keeps a clear timeline of messages and delivery events.
+                Most help desks are far heavier than the job requires — and they charge per seat, every month, to hold your customer conversations on someone else's servers. We wanted the opposite: the core flow and nothing more, running on infrastructure you own. Every support email lands in one dashboard, you reply from the address it was sent to, and each ticket keeps a clear timeline of messages and delivery events.
             </p>
             <p>
-                The Cloudflare stack makes that interesting because the same account can host the app, receive routed email, store tickets, queue outbound work, and keep attachments. For teams already using Cloudflare, the inbox becomes infrastructure they own instead of another seat-based SaaS account.
+                Cloudflare turned out to be the perfect home for it. A single account can host the app, receive routed email, store tickets and attachments, and queue outbound work. For anyone already on Cloudflare, the support inbox stops being another seat-based subscription and becomes infrastructure they own outright.
             </p>
         </div>
     </section>
@@ -110,9 +110,9 @@ const hardening = [
 
     <section class="cta-section">
         <div>
-            <h2>Want this support inbox in your Cloudflare account?</h2>
+            <h2>Want this running in your own Cloudflare account?</h2>
             <p>
-                The buyer page has the two options: buy once with lifetime updates, or done-for-you setup for the first production inbox.
+                The buyer page lays out both options — buy once with lifetime updates, or done-for-you setup for your first production inbox.
             </p>
         </div>
         <a href="/tools/mailsupport" class="btn btn--primary">See MailSupport options</a>
