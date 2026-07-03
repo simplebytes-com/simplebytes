@@ -84,6 +84,18 @@ export default {
       const projectLabel = PROJECT_LABELS[project] || project;
       const topicLabel = TOPIC_LABELS[topic] || topic;
 
+      // Persist a durable record before sending, so a lead is never lost even
+      // if email delivery fails. Storage problems must not break the response.
+      await storeSubmission(env, request, {
+        name,
+        email,
+        project,
+        projectLabel,
+        topic,
+        topicLabel,
+        message,
+      });
+
       // Confirmation to the submitter.
       await sendEmail(env, {
         to: email,
@@ -116,6 +128,33 @@ function jsonResponse(data, status = 200) {
 
 function isValidEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+async function storeSubmission(env, request, fields) {
+  if (!env.SUBMISSIONS) return;
+  try {
+    const submittedAt = new Date().toISOString();
+    // Sortable key: newest entries sort last by timestamp, unique by UUID.
+    const key = `submission:${Date.now()}:${crypto.randomUUID()}`;
+    const record = {
+      ...fields,
+      submittedAt,
+      ip: request.headers.get('CF-Connecting-IP'),
+      country: request.cf && request.cf.country,
+      userAgent: request.headers.get('User-Agent'),
+    };
+    await env.SUBMISSIONS.put(key, JSON.stringify(record), {
+      // Lightweight fields so `kv key list` is useful without reading each value.
+      metadata: {
+        email: fields.email,
+        project: fields.projectLabel,
+        topic: fields.topicLabel,
+        submittedAt,
+      },
+    });
+  } catch (error) {
+    console.error('Failed to store submission:', error);
+  }
 }
 
 async function verifyTurnstile(token, secretKey) {

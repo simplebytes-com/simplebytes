@@ -10,7 +10,26 @@ transactional emails through MailLayer (`mail.simplebytes.com`):
 2. **Admin notification** to `ADMIN_EMAIL` (`hello@simplebytes.com`), with
    `reply-to` set to the submitter so you can reply directly.
 
+Every valid submission is also stored in the `SUBMISSIONS` KV namespace as a durable
+record (email is no longer the only copy).
+
 The source here was recovered from the live deployment; keep it as the source of truth.
+
+## Reading stored entries
+
+Submissions are written under keys like `submission:<timestamp>:<uuid>`, with the
+email/project/topic/date mirrored into KV metadata for quick scanning:
+
+```sh
+# List recent entries (key + metadata, no full value)
+wrangler kv key list --binding SUBMISSIONS
+
+# Read one full entry
+wrangler kv key get --binding SUBMISSIONS "submission:1720000000000:...."
+```
+
+Records are stored before the emails are sent, so a lead is preserved even if
+email delivery fails.
 
 ## Request shape
 
