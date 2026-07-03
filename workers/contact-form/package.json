@@ -1,0 +1,13 @@
+{
+  "name": "simplebytes-contact",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Contact/purchase form Worker for simplebytes.com",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^3.0.0"
+  }
+}

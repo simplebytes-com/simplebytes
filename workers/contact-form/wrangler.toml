@@ -1,0 +1,16 @@
+name = "simplebytes-contact"
+main = "src/index.js"
+compatibility_date = "2024-01-01"
+
+# Non-sensitive configuration (safe to commit).
+[vars]
+ADMIN_EMAIL = "hello@simplebytes.com"
+FROM_EMAIL = "noreply@simplebytes.com"
+
+# Secrets — set once with `wrangler secret put <NAME>`, never committed:
+#   TURNSTILE_SECRET_KEY      Cloudflare Turnstile secret key
+#   ADMIN_TEMPLATE_ID         MailLayer transactional key for the admin notification email
+#   CONFIRMATION_TEMPLATE_ID  MailLayer transactional key for the submitter confirmation email
+#
+# These two template IDs were plaintext vars on the deployed worker but are used as
+# API keys in the send call, so they are treated as secrets here. See README.md.
