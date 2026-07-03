@@ -5,6 +5,9 @@ const capabilities = [
     'Every support email lands as a ticket — no more digging through a shared Gmail.',
     'Replies go out from the exact address the customer wrote to, automatically.',
     'Domains, mailboxes, statuses, attachments, and full history live in one thread.',
+    'Saved replies let agents insert reusable answers without leaving the composer.',
+    'Telegram alerts can notify your team when new tickets or customer replies arrive.',
+    'Built-in Cloudflare and TXT lookup tools help verify DNS setup from the dashboard.',
     'Delivered, opened, bounced, and clicked events show up right on the ticket.',
     'Admin access stays invite-only, with new signups switched off in production.'
 ];
@@ -22,6 +25,7 @@ const plans = [
             'Runs entirely on your own Cloudflare account',
             'Cloudflare-native inbox and ticketing',
             'Adapters for Resend, Mailgun, and SES',
+            'Saved replies, Telegram alerts, and DNS setup tools',
             'Lifetime updates, zero subscription'
         ]
     },
@@ -37,7 +41,7 @@ const plans = [
             'Everything in Buy once, deployed for you',
             'Cloudflare resources provisioned with Wrangler',
             'First mailbox and email routing configured',
-            'Webhook secrets and auth hardening verified'
+            'Webhook, Telegram, DNS, and auth hardening verified'
         ]
     }
 ];
@@ -73,6 +77,9 @@ const setupSteps = [
     'Buy access once, then deploy MailSupport into your own Cloudflare account.',
     'Point it at your support domain — or a support subdomain, if your main inbox stays on Gmail, Zoho, or Microsoft 365.',
     'Add domains and mailboxes in the dashboard, then pick Cloudflare, Resend, Mailgun, or SES per mailbox.',
+    'Use the built-in TXT lookup and Cloudflare dashboard link to verify provider records while you configure mail.',
+    'Optionally connect a Telegram bot so new tickets and customer replies notify your team chat.',
+    'Create saved replies for common answers before the first support rush hits.',
     'Create your admin account, then switch signups off so the dashboard stays yours.',
     'Add more mailboxes and provider webhooks whenever support grows.'
 ];
@@ -101,6 +108,14 @@ const faqs = [
     {
         question: 'Does it track opens, clicks, and delivery?',
         answer: 'Yes. Cloudflare runs the inbox, and Resend, Mailgun, or SES webhooks add delivered, bounced, complained, opened, clicked, and failed events straight to the ticket timeline.'
+    },
+    {
+        question: 'Can it notify us outside the inbox?',
+        answer: 'Yes. Add a Telegram bot token and chat id, and MailSupport will post when inbound mail creates a new ticket or when a customer replies to an existing one.'
+    },
+    {
+        question: 'Can agents reuse common answers?',
+        answer: 'Yes. The dashboard includes saved replies that agents can manage from settings and insert directly into the reply composer.'
     }
 ];
 ---
@@ -184,8 +199,8 @@ const faqs = [
             <strong>Invite-only admin access, signed webhooks, and a dashboard that never shows up in search.</strong>
         </div>
         <div>
-            <span>Hardened, not hyped</span>
-            <strong>Better Auth, signed webhook endpoints, and sanitized email HTML — checked before every release.</strong>
+            <span>Audited by Fable</span>
+            <strong>Better Auth, signed webhook endpoints, sanitized email HTML, and deploy checks — reviewed before each release.</strong>
         </div>
     </section>
 
