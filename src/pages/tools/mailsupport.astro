@@ -399,6 +399,7 @@ const faqs = [
     });
 
     function showCaptureError(message) {
+        captureSuccess.hidden = true;
         captureErrorText.textContent = message;
         captureError.hidden = false;
         const submitBtn = captureForm.querySelector('button[type="submit"]');
@@ -444,6 +445,7 @@ const faqs = [
 
             if (response.ok && result.success) {
                 captureForm.hidden = true;
+                captureError.hidden = true;
                 captureSuccess.hidden = false;
             } else {
                 showCaptureError(result.message || 'Something went wrong. Please try again, or email hello@simplebytes.com.');
@@ -739,6 +741,11 @@ const faqs = [
         flex-direction: column;
         gap: 1rem;
         max-width: 560px;
+    }
+
+    .capture-form[hidden],
+    .capture-message[hidden] {
+        display: none;
     }
 
     .plan-toggle {
