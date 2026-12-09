@@ -1,0 +1,12 @@
+{
+  "name": "simplebytes-mail-noindex",
+  "private": true,
+  "scripts": {
+    "dev": "cf dev",
+    "deploy": "cf deploy"
+  },
+  "devDependencies": {
+    "cf": "^1.0.0",
+    "wrangler": "^4.172.1"
+  }
+}
