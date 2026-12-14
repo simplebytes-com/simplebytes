@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-14 · Analytics
+
+- Removed the duplicate pageview and outbound link tracker. Existing OpenPanel tracking continues.
+
 ## 2026-12-12 · Security maintenance
 
 - Upgrade the static build to Astro 7.5.1 and pin Node 22.23.5 for the patched toolchain. Verified the production build and rendered the homepage at desktop and mobile widths.
